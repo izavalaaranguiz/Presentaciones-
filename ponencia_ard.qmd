@@ -1,0 +1,405 @@
+---
+title: "Redes abiertas, ¿círculos cerrados?"
+subtitle: "Homogeneidad ocupacional por origen, destino y fuerza de vínculos en Santiago de Chile"
+author: "Ignacio Zavala Aránguiz · Gabriel Otero"
+institute: "Instituto de Sociología UC · Escuela de Sociología UDP"
+format: 
+  revealjs:
+    theme: 3b1b.scss
+    fontsize: 21px
+    margin: 0.08
+    transition: slide
+    transition-speed: slow
+    slide-number: c/t
+    controls: true
+    controls-layout: bottom-right
+    progress: true
+    highlight-style: monokai
+    html-math-method: mathjax
+    logo: logopuc.png
+    template-partials:
+      - title-slide.html
+    bibliography: referencias.bib      
+    csl: apa.csl    
+    auto-stretch: false 
+---
+
+```{r}
+#| label: setup
+#| eval: false
+#| include: false
+
+setwd("~/OneDrive - Universidad Católica de Chile/Nacho UC/Sociología UC (2021-2024)/Magíster 2025/Datos Fondecyt Tesis/Script Movilidad Intergeneracional/Ponencia ARD")
+
+library(tidyverse)
+library(ggplot2)
+library(patchwork)
+library(scales)
+library(kableExtra)
+library(showtext)
+
+font_add(
+  family     = "georgia",
+  regular    = "C:/Windows/Fonts/georgia.ttf",
+  bold       = "C:/Windows/Fonts/georgiab.ttf",
+  italic     = "C:/Windows/Fonts/georgiai.ttf",
+  bolditalic = "C:/Windows/Fonts/georgiaz.ttf"
+)
+showtext_auto()
+```
+
+# I. Planteamiento y marco teórico {.center background-color="#1A3A5C"}
+
+## Planteamiento del problema
+
+::: fragment
+- Las redes personales no son solo un reflejo de la desigualdad: constituyen uno de sus mecanismos de reproducción, en tanto por ellas circulan información, oportunidades laborales y apoyo social [@dimaggio2012; @lin2001; @lin1999; @Bourdieu1986]
+:::
+
+::: fragment
+- La posición ocupacional actual predice sistemáticamente la composición socioeconómica de la red, con gradientes de contacto pronunciados a lo largo de la jerarquía ocupacional [@espinosa-rada2026; @cepic2020; @contreras2019]
+:::
+
+::: fragment
+- El **origen de clase** si bien estructura los primeros entornos relacionales, rara vez se estudia como un anclaje independiente [@blau1977; @blau2018; @newman2008]. Los lazos fuertes requieren mayor inversión y tienden a ser más socialmente homogéneos que los vínculos débiles [@granovetter1973; @kretschmer2025]
+:::
+
+::: {.highlight-box .fragment}
+**Propósito.** Examinar cómo la composición ocupacional de las redes personales se estructura a partir de dos fuentes de restricción —la distancia a la posición ocupacional actual y la distancia a la posición ocupacional de origen— y si esa estructuración difiere según la fuerza del vínculo.
+:::
+
+## Homofilia y composición de redes personales
+
+::: fragment
+- La tendencia a vincularse con otros similares es una de las regularidades más robustas de las ciencias sociales [@mcpherson2001]; cuando las redes son socioeconómicamente homogéneas, la información y las oportunidades que circulan por ellas permanecen concentradas al interior de los estratos [@burt2010; @dimaggio2012; @lin2001]
+:::
+
+::: fragment
+- La homogeneidad relacional es el producto de dos procesos analíticamente distintos: a nivel **macro**, la distribución de posiciones en la estructura social condiciona las oportunidades de interacción con independencia de cualquier preferencia individual [@blau2018]; a nivel **micro**, la selección genera similitud adicional por sobre lo que la sola disponibilidad produciría [@leszczensky2015]
+:::
+
+::: fragment
+- La ocupación es un sitio privilegiado de esta dinámica: al ordenar a las personas en posiciones jerárquicas, estructura los límites que hacen más probable el contacto entre socioeconómicamente próximos que entre distantes, produciendo un gradiente de contacto que decrece con la distancia social [@blau1967; @weeden2005; @villarreal2020; @otero2021]
+:::
+
+## Origen y destino: dos anclajes temporales
+
+::: fragment
+- La investigación ha modelado la distancia social desde la posición ocupacional actual, que concentra los contactos en torno a los entornos de interacción contemporánea [@otero2021; @espinosa-rada2026]
+:::
+
+::: fragment
+- L red personal porta una **doble impronta posicional**, correspondiente a dos mecanismos temporalmente distintos: el destino genera **exposición continua** y contemporánea; el origen generó **exposición relacional** durante la socialización primaria, y esos vínculos persisten en la red adulta aun después de un cambio de posición [@newman2008; @otero2026]
+:::
+
+::: fragment
+- Esta lógica de doble anclaje explica además por qué la movilidad intergeneracional —la distancia recorrida entre origen y destino— aporta poco a la composición de la red, una vez especificados ambos polos [@espinosa-rada2026]
+:::
+
+::: {.highlight-box .fragment}
+**H1.** El gradiente de homofilia es más pronunciado para la distancia al destino que para la distancia al origen.
+:::
+
+## Fuerza del vínculo y gradientes de homofilia
+
+::: fragment
+- Los lazos fuertes no son simplemente conocidos más densos: exigen inversión sostenida y mantención selectiva en el tiempo, lo que los hace más sensibles a los mecanismos de similitud social [@granovetter1973; @marsden2024a; @windzio2013]
+:::
+
+::: fragment
+- El modelo de promoción de vínculos especifica el mecanismo: los lazos fuertes emergen de lazos débiles selectivamente promovidos, y esa promoción es más sensible a la similitud de clase que la formación inicial de un conocido [@kretschmer2025]
+:::
+
+::: fragment
+- Por durabilidad temporal, buena parte de los lazos fuertes se formó en contextos de origen organizados por la clase del hogar parental, de modo que el círculo íntimo refleja ambas posiciones —actual y heredada— con mayor intensidad que la capa de conocidos, que se renueva con mayor rapidez [@feld1981; @blau1977]
+:::
+
+::: {.highlight-box .fragment}
+**H2.** El gradiente de homofilia socioeconómica es más pronunciado en lazos fuertes que en lazos débiles, tanto para la distancia al destino como para la distancia al origen.
+:::
+
+## Educación como recurso relacional
+
+::: fragment
+- La educación provee flexibilidad cultural y acceso a contextos organizacionalmente heterogéneos —universidades, asociaciones profesionales, entornos laborales diversos— que amplían el rango de posiciones socioeconómicas disponibles en la red [@coxItsWhoYou2021; @coleman1988a; @Bourdieu1986]
+:::
+
+::: fragment
+- Su mecanismo es específico al tipo de vínculo: la educación amplía el alcance de la capa de conocidos, la más sensible al contexto presente, mientras que los lazos fuertes —formados por procesos más selectivos y estables en el tiempo— son menos permeables a los recursos acumulados en la adultez [@kretschmer2025]
+:::
+
+::: {.highlight-box .fragment}
+**H3.** La educación atenúa el gradiente de homofilia socioeconómica, principalmente en lazos débiles.
+:::
+
+## Género y la organización relacional de la vida social
+
+::: fragment
+- El género opera como moderador estructural a través de la organización generizada de la actividad social: la segregación ocupacional por género configura estructuras de oportunidad diferenciadas para hombres y mujeres [@bidart2020; @block2023; @mcpherson2001]
+:::
+
+::: fragment
+- Las redes masculinas tienden a organizarse más estrechamente por la lógica del mercado laboral y la jerarquía ocupacional; las femeninas se co-determinan además por parentesco extenso, cuidado y vecindario —lógicas que atraviesan la jerarquía ocupacional con menor regularidad [@pan2015; @block2023]
+:::
+
+::: {.highlight-box .fragment}
+**H4.** El género modera el gradiente de homofilia en lazos débiles y el nivel en lazos fuertes: se espera que las mujeres muestren gradientes más planos entre conocidos y redes de lazos fuertes más densas a lo largo del espectro ocupacional.
+:::
+
+# II. Datos y método {.center background-color="#1A3A5C"}
+
+## Datos e instrumento
+
+:::::: columns
+::: {.column width="48%"}
+**SSCNPA 2025**
+
+- Región Metropolitana, **41 comunas**
+- Muestreo probabilístico multietápico estratificado: 10 estratos, zonas censales
+- Modalidad presencial
+- **N = 1.124 egos** · **30.348 díadas** ego–ocupación
+:::
+
+:::: {.column width="52%"}
+**Generador de Posición** [@lin1986; @marsden2024a]
+
+- 27 ocupaciones, con puntaje ISEI-08 [@ganzeboom1992]
+- *"¿Cuántas personas conoce que trabajen como...?"*
+- *"De ellas, ¿cuántas son amigos cercanos o familiares?"*
+
+::: fragment
+$$c_{ij} = w_{ij} + f_{ij}$$
+
+- $f_{ij}$: amigos cercanos y familiares → **lazos fuertes**
+- $w_{ij} = c_{ij} - f_{ij}$: **lazos débiles puros**
+:::
+::::
+::::::
+
+::: {.fragment style="font-size: 0.85em;"}
+$c_{ij}$ **no** es una medida de lazos débiles: los contiene. La comparación pertinente es $w_{ij}$ vs. $f_{ij}$, mutuamente excluyentes por construcción [@granovetter1973].
+:::
+
+::: {.fragment style="font-size: 0.85em;"}
+Ceros estructurales: 63,0% ($c_{ij}$) · 74,9% ($w_{ij}$) · 75,9% ($f_{ij}$) — CCI: 0,157 · 0,287 · 0,164
+:::
+
+## Las dos distancias
+
+$$D^{dest}_{ij} = \frac{|\text{ISEI}_i - \text{ISEI}_j|}{79}, \qquad D^{orig}_{ij} = \frac{|\text{ISEI}_{i,15} - \text{ISEI}_j|}{79}$$
+
+::: {.fragment style="font-size: 0.9em;"}
+Ambas en $[0,1]$ y centradas al gran promedio. Marco derivado de @espinosa-rada2026.
+:::
+
+::: {.highlight-box .fragment}
+**Ejemplo.** Ego **ingeniero** hoy (ISEI 72), sostenedor **obrero de la construcción** a los 15 (ISEI 24):
+
+| Ocupación del contacto         |  $D^{dest}$  |  $D^{orig}$  |
+|--------------------------------|:------------:|:------------:|
+| Médico (ISEI 89)               | 0,22 → cerca | 0,82 → lejos |
+| Guardia de seguridad (ISEI 27) | 0,57 → lejos | 0,04 → cerca |
+
+Para la **misma persona** y la **misma ocupación**: ¿cuánto pesa cada distancia?
+:::
+
+::: {.fragment style="font-size: 0.85em;"}
+**Por qué juntas:** para quien tuvo movilidad ascendente, ambas distancias están sistemáticamente correlacionadas de forma negativa. Sin doble anclaje, cada una absorbe varianza de la otra.
+:::
+
+## Estrategia analítica
+
+$$\log(\mathbb{E}[Y_{ij}]) = \beta_0 + \beta_1 D^{dest}_{ij} + \beta_2 D^{orig}_{ij} + \sum_k \gamma_k X_{ik} + \delta_j + u_i$$
+
+::::::::: columns
+::::: {.column width="50%"}
+::: fragment
+**Especificación**
+
+- $\delta_j$: efectos fijos de las 27 ocupaciones
+- $u_i$: intercepto aleatorio por ego
+- Controles: movilidad, ISEI de origen, educación, género, edad, Gran Santiago
+:::
+
+::: {.fragment style="font-size: 0.9em;"}
+**Distribuciones**
+
+- Sobredispersión severa (var/media = 5,67)
+- $w_{ij}$ → **ZINB** · $f_{ij}$ → **NB**
+:::
+:::::
+
+::::: {.column width="50%"}
+::: {.fragment style="font-size: 0.9em;"}
+**Efectos fijos, no offset poblacional**
+
+- El offset asume prevalencia proporcional al tamaño demográfico; @zheng2006 muestran que no se sostiene
+- @diprete2011 documentan sesgos de reporte por ocupación
+- $\Delta$BIC \> 990 a favor de efectos fijos en los tres *outcomes*
+:::
+
+::: {.callout-warning .fragment style="font-size: 0.85em;"}
+**Costo:** no permite separar homofilia endogámica de homofilia de línea base [@mcpherson2001]. El gradiente captura homogeneidad **total**.
+:::
+:::::
+:::::::::
+
+::: {.fragment style="font-size: 0.8em;"}
+$\text{ISEI}_i = \text{ISEI}_{i,15} + \text{movilidad}$ por construcción: se omite el ISEI actual como término aditivo. Distancias en nivel 1, movilidad y origen en nivel 2. VIF \< 2,5.
+:::
+
+# III. Resultados {.center background-color="#1A3A5C"}
+
+## Modelamiento de las distancias
+
+::: fragment
+![](coefplot_principal.png){width="80%" fig-align="center"}
+:::
+
+::: {.fragment style="font-size: 0.7em;"}
+|                   |    $D^{dest}$     |    $D^{orig}$     | Movilidad |
+|-------------------|:-----------------:|:-----------------:|:---------:|
+| **Lazos débiles** | IRR = 0,344\*\*\* | IRR = 0,423\*\*\* |    ns     |
+| **Lazos fuertes** | IRR = 0,114\*\*\* | IRR = 0,302\*\*\* |    ns     |
+:::
+
+::: {.fragment style="font-size: 0.85em;"}
+- Ambas distancias predicen la composición de la red de forma independiente y en la dirección esperada; la movilidad intergeneracional es sistemáticamente nula, una vez especificados ambos polos de la trayectoria — **confirma H1**
+- [Educación]{.green}: positiva en ambas capas (IRR = 1,08 y 1,07)
+- [Género]{.orange}: mujeres con menos lazos débiles (0,865, *p* = ,057) y **más** lazos fuertes (1,28, *p* \< ,001) — el modelo de conocidos totales **oculta** esta asimetría
+:::
+
+## Probabilidades predichas
+
+::: fragment
+![](figura1_gradientes.png){width="80%" fig-align="center"}
+:::
+
+::::::: columns
+:::: {.column width="50%"}
+::: {.fragment style="font-size: 0.85em;"}
+**A. Distancia al [destino]{.green}**
+
+Caída casi idéntica: 87,7% (débiles) y 88,6% (fuertes). La diferencia está en el **nivel de partida**: 1,85 vs. 1,44 veces el promedio en la proximidad. Clausura por **concentración**, no por pendiente.
+:::
+::::
+
+:::: {.column width="50%"}
+::: {.fragment style="font-size: 0.85em;"}
+**B. Distancia al [origen]{.orange}**
+
+Caída **distinta**: 57,7% (débiles) y 69,8% (fuertes) — 12 pp de brecha. Las curvas **divergen** hacia el extremo distal. Clausura por **concentración y pendiente**.
+:::
+::::
+:::::::
+
+::: {.fragment style="font-size: 0.85em;"}
+El gradiente es más pronunciado en lazos fuertes en ambos anclajes — **confirma H2**, aunque el mecanismo no es uniforme: concentración en el destino, concentración y pendiente en el origen.
+:::
+
+## Mismo destino, orígenes distintos
+
+::: fragment
+**Dos abogados/as.** Ambos en ISEI 85, misma educación, mismo género, misma edad. Uno proviene de un hogar de profesor universitario (ISEI 76); el otro, de obrero de la construcción (ISEI 24).
+:::
+
+::: fragment
+![](g_perfiles_composicion.png){width="70%" fig-align="center"}
+:::
+
+::: {.fragment style="font-size: 0.9em;"}
+| Círculo íntimo (lazos fuertes)      | Origen alto | Origen bajo |
+|-------------------------------------|:-----------:|:-----------:|
+| ISEI promedio del círculo           |  **69,0**   |  **58,0**   |
+| \% en ocupaciones de alto prestigio |    67,8%    |    45,1%    |
+| \% en ocupaciones de bajo prestigio |    9,9%     |    25,9%    |
+:::
+
+::: {.fragment style="font-size: 0.85em;"}
+Ambos sostienen círculos íntimos de tamaño comparable; lo que difiere es su **ubicación** en la estructura ocupacional. En la capa de conocidos la brecha equivalente es la mitad de grande. Los dos anclajes operan de forma **acumulativa** en lazos fuertes: origen y destino se suman en vez de compensarse.
+:::
+
+::: {.callout-note .fragment style="font-size: 0.8em;"}
+Escenario del modelo de interacción M3 (exploratorio; el BIC no mejora sobre el aditivo), a igualdad de las demás características.
+:::
+
+## Educación: el recurso abre la periferia
+
+::: fragment
+![](figura3_educ_interaccion.png){width="65%" fig-align="center"}
+:::
+
+::: {.fragment style="font-size: 0.9em;"}
+Entre **conocidos**, la caída total es de 83,9% en alta educación frente a 90,5% en baja: una diferencia de **6,6 puntos porcentuales**. Entre **lazos fuertes**, la atenuación es **la mitad**: 3,4 puntos porcentuales.
+:::
+
+::: {.highlight-box .fragment style="font-size: 0.88em;"}
+La educación amplía la composición de la periferia sin transformar en la misma medida el núcleo íntimo, que responde a mecanismos de confianza y reciprocidad menos mediados por credenciales adquiridas en la adultez — **confirma H3** [@marsden1984; @kretschmer2025].
+:::
+
+## Género: qué dimensión de la red es permeable
+
+::: fragment
+![](figura5_genero_interaccion.png){width="65%" fig-align="center"}
+:::
+
+::: {.fragment style="font-size: 0.9em;"}
+Entre **conocidos**, el gradiente es más pronunciado en hombres: caída de 92,0% frente a 82,9% en mujeres — **9,1 puntos porcentuales**, el mayor efecto moderador del análisis. Entre **lazos fuertes**, el efecto se desplaza del gradiente al **nivel**: la curva femenina no cae más lento (86,8% vs. 91,0%), pero parte más arriba (2,32 vs. 1,97 veces el promedio en la proximidad).
+:::
+
+::: {.highlight-box .fragment style="font-size: 0.88em;"}
+El género no modula la homofilia en el agregado: estructura cuál dimensión de la red es más permeable — el gradiente entre conocidos, el nivel en el círculo íntimo — **confirma H4** [@block2023].
+:::
+
+# IV. Conclusión {.center background-color="#1A3A5C"}
+
+## Implicancias para la estratificación en Chile
+
+::: {.fragment style="font-size: 0.92em;"}
+Chile constituye un escenario informativo porque sus condiciones estructurales son desfavorables a la apertura relacional: alta desigualdad, baja movilidad ocupacional y pronunciada segregación residencial y educativa restringen las oportunidades de contacto interclase antes de cualquier proceso de selección relacional [@torche2014; @contreras2019; @espinoza2014; @mendez2019; @blau2018].
+:::
+
+::: {.highlight-box .fragment}
+**La convergencia ocupacional no implica convergencia relacional.** Dos personas que alcanzan la misma posición actual, con orígenes distintos, sostienen círculos íntimos distintos en su composición socioeconómica [@otero2026; @newman2008; @torche2014].
+:::
+
+::: {.fragment style="font-size: 0.88em;"}
+Que esta doble impronta —de origen y de destino— sea identificable de forma independiente sugiere que la clausura relacional no es solo el producto pasivo del ordenamiento residencial y educativo, sino un mecanismo que se suma a esas restricciones estructurales [@Bourdieu1986; @dimaggio2012].
+:::
+
+::: {.callout-warning .fragment style="font-size: 0.85em;"}
+**Alcance del argumento.** El diseño es transversal y el instrumento mide acceso a posiciones, no movilización de recursos [@lin1999]. Documentamos una condición necesaria del argumento de reproducción relacional, no su demostración. La especificación en valor absoluto, además, no distingue alcance ascendente de descendente — el paso siguiente de esta agenda.
+:::
+
+# ¡Muchas gracias! {.center background-color="#1A3A5C"}
+
+izavala\@uc.cl · ANID/FONDECYT Iniciación 11240249
+
+# Apéndice {.center background-color="#4A4A4A"}
+
+## A1. ¿Son comparables las dos distancias?
+
+::: {.fragment style="font-size: 0.9em;"}
+|            | Media |  SD   | Rango p5–p95 |
+|------------|:-----:|:-----:|:------------:|
+| $D^{dest}$ | 0,282 | 0,211 |    0,671     |
+| $D^{orig}$ | 0,292 | 0,221 |    0,684     |
+:::
+
+::: {.fragment style="font-size: 0.9em;"}
+Dispersiones prácticamente idénticas. El orden se mantiene bajo las tres métricas:
+
+| Caída            | Rango completo | Rango p5–p95 | Por 1 SD |
+|------------------|:--------------:|:------------:|:--------:|
+| $w_{ij}$ destino |     65,6%      |    51,1%     |  20,1%   |
+| $w_{ij}$ origen  |     57,7%      |    44,5%     |  17,3%   |
+| $f_{ij}$ destino |     88,6%      |    76,7%     |  36,8%   |
+| $f_{ij}$ origen  |     69,8%      |    55,9%     |  23,2%   |
+:::
+
+::: {.fragment style="font-size: 0.85em;"}
+La comparación no depende de la métrica elegida.
+:::
+
+## Referencias
+
